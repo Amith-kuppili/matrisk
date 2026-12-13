@@ -1,0 +1,109 @@
+{
+  "timestamp": "2026-12-13T16:41:52.482472",
+  "source_dir": "C:\\Users\\amith\\Downloads\\MatRisk_project\\data\\extracted_data",
+  "output_dir": "C:\\Users\\amith\\Downloads\\MatRisk_project\\data\\cleaned",
+  "datasets": {
+    "DS1_material_properties": {
+      "rows_before": 2003,
+      "rows_after": 2003,
+      "rows_removed": 0,
+      "missing_before": 12031,
+      "missing_after": 0,
+      "duplicates_before": 0,
+      "duplicates_after": 0,
+      "output": "C:\\Users\\amith\\Downloads\\MatRisk_project\\data\\cleaned\\DS1_material_properties.csv",
+      "stats": {
+        "rows": 2003,
+        "columns": 15,
+        "missing_values": 0,
+        "missing_pct": 0.0,
+        "duplicate_rows": 0
+      }
+    },
+    "DS2_commodity_prices_10yr": {
+      "rows_before": 26079,
+      "rows_after": 26079,
+      "rows_removed": 0,
+      "missing_before": 2416,
+      "missing_after": 0,
+      "duplicates_before": 0,
+      "duplicates_after": 0,
+      "output": "C:\\Users\\amith\\Downloads\\MatRisk_project\\data\\cleaned\\DS2_commodity_prices_10yr.csv",
+      "stats": {
+        "rows": 26079,
+        "columns": 25,
+        "missing_values": 0,
+        "missing_pct": 0.0,
+        "duplicate_rows": 0
+      }
+    },
+    "DS3_infrastructure_bridges": {
+      "rows_before": 5000,
+      "rows_after": 5000,
+      "rows_removed": 0,
+      "missing_before": 0,
+      "missing_after": 0,
+      "duplicates_before": 0,
+      "duplicates_after": 0,
+      "output": "C:\\Users\\amith\\Downloads\\MatRisk_project\\data\\cleaned\\DS3_infrastructure_bridges.csv",
+      "stats": {
+        "rows": 5000,
+        "columns": 24,
+        "missing_values": 0,
+        "missing_pct": 0.0,
+        "duplicate_rows": 0
+      }
+    },
+    "DS4_crossdomain_features_daily": {
+      "rows_before": 26079,
+      "rows_after": 26079,
+      "rows_removed": 0,
+      "missing_before": 712,
+      "missing_after": 0,
+      "duplicates_before": 0,
+      "duplicates_after": 0,
+      "output": "C:\\Users\\amith\\Downloads\\MatRisk_project\\data\\cleaned\\DS4_crossdomain_features_daily.csv",
+      "stats": {
+        "rows": 26079,
+        "columns": 12,
+        "missing_values": 0,
+        "missing_pct": 0.0,
+        "duplicate_rows": 0
+      }
+    },
+    "DS5_element_prices_monthly": {
+      "rows_before": 907,
+      "rows_after": 907,
+      "rows_removed": 0,
+      "missing_before": 0,
+      "missing_after": 0,
+      "duplicates_before": 0,
+      "duplicates_after": 0,
+      "output": "C:\\Users\\amith\\Downloads\\MatRisk_project\\data\\cleaned\\DS5_element_prices_monthly.csv",
+      "stats": {
+        "rows": 907,
+        "columns": 5,
+        "missing_values": 0,
+        "missing_pct": 0.0,
+        "duplicate_rows": 0
+      }
+    },
+    "DS6_historical_failures": {
+      "rows_before": 2000,
+      "rows_after": 2000,
+      "rows_removed": 0,
+      "missing_before": 0,
+      "missing_after": 0,
+      "duplicates_before": 0,
+      "duplicates_after": 0,
+      "output": "C:\\Users\\amith\\Downloads\\MatRisk_project\\data\\cleaned\\DS6_historical_failures.csv",
+      "stats": {
+        "rows": 2000,
+        "columns": 18,
+        "missing_values": 0,
+        "missing_pct": 0.0,
+        "duplicate_rows": 0
+      }
+    }
+  }
+}

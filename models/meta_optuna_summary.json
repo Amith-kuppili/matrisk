@@ -1,0 +1,15 @@
+{
+  "best_rmse": 0.48606354273017516,
+  "best_params": {
+    "alpha": 0.04418353018099965,
+    "solver": "auto"
+  },
+  "final_rmse": 0.48637730088321995,
+  "final_mae": 0.34877148353539417,
+  "final_r2": 0.7149287790233995,
+  "n_trials": 100,
+  "model_columns": [
+    "xgboost_oof",
+    "lightgbm_oof"
+  ]
+}

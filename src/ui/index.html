@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MatRisk AI — Predictive Material Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#/">MatRisk<span>AI</span></a>
+    <nav class="nav">
+      <a href="#workflow">Workflow</a>
+      <a href="#metrics">Metrics</a>
+      <a href="#gallery">Images</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="nav-cta" href="#/step/1">Start the tour</a>
+  </header>
+
+  <main id="home">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">Predictive material intelligence</p>
+        <h1>Material risk,<br /><span class="accent">measured before it fails.</span></h1>
+        <p class="lead">
+          MatRisk AI connects material science, commodity markets and
+          infrastructure data. It turns them into one risk view: formation
+          energy from crystal structure, price pressure from markets, and
+          corrosion risk from bridges.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#workflow">See the workflow</a>
+          <a class="btn btn-ghost" href="#metrics">Model metrics</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>6</strong><span>datasets</span></div>
+          <div><strong>62k+</strong><span>records</span></div>
+          <div><strong>3</strong><span>models</span></div>
+          <div><strong>0.49</strong><span>RMSE (eV/atom)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <p class="eyebrow">About the project</p>
+        <h2>One pipeline from raw data to risk decisions</h2>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>What it is</h3>
+          <p>
+            MatRisk AI is an automated data pipeline and a prediction service.
+            It extracts material, market and infrastructure data, cleans it,
+            builds shared features, trains models and serves predictions through
+            an API.
+          </p>
+          <p>
+            The models predict formation energy per atom for a material. The
+            same material quality signal feeds the bridge, commodity and
+            cross-domain risk views.
+          </p>
+        </div>
+        <div class="panel">
+          <h3>Why it matters</h3>
+          <ul class="ticks">
+            <li>Material choice affects cost, safety and carbon.</li>
+            <li>Commodity price shocks move project budgets.</li>
+            <li>Ageing structures fail in ways that data can show early.</li>
+            <li>Separate teams see only one part of this picture.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORKFLOW ================= -->
+    <section id="workflow" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Workflow</p>
+        <h2>Five clickable steps</h2>
+        <p class="muted">Each step opens its own page.</p>
+      </div>
+      <div class="workflow-grid">
+        <a class="step-card" href="#/step/1">
+          <span class="step-num">01</span>
+          <h3>Data ingestion</h3>
+          <p>Six datasets from Materials Project, Yahoo Finance, bridge inventory and failure records.</p>
+          <span class="card-link">Open step →</span>
+        </a>
+        <a class="step-card" href="#/step/2">
+          <span class="step-num">02</span>
+          <h3>Validation &amp; cleaning</h3>
+          <p>Duplicate removal, null handling and schema checks on every dataset.</p>
+          <span class="card-link">Open step →</span>
+        </a>
+        <a class="step-card" href="#/step/3">
+          <span class="step-num">03</span>
+          <h3>Feature engineering</h3>
+          <p>Twelve material features, market indicators and shared cross-domain signals.</p>
+          <span class="card-link">Open step →</span>
+        </a>
+        <a class="step-card" href="#/step/4">
+          <span class="step-num">04</span>
+          <h3>Training &amp; evaluation</h3>
+          <p>XGBoost and LightGBM with 5-fold cross-validation, then an Optuna-tuned meta model.</p>
+          <span class="card-link">Open step →</span>
+        </a>
+        <a class="step-card" href="#/step/5">
+          <span class="step-num">05</span>
+          <h3>Prediction API</h3>
+          <p>Four domain endpoints for material, commodity, bridge and risk prediction.</p>
+          <span class="card-link">Open step →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= METRICS ================= -->
+    <section id="metrics" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Results</p>
+        <h2>Model metrics</h2>
+        <p class="muted">Target: formation energy per atom (eV/atom). Trained on 2,000 materials.</p>
+      </div>
+      <div id="metrics-grid" class="metrics-grid">
+        <p class="muted">Loading metrics…</p>
+      </div>
+      <p class="metric-note">
+        XGBoost and LightGBM use 5-fold out-of-fold predictions. The meta Ridge
+        model combines both and is tuned with 100 Optuna trials.
+      </p>
+    </section>
+
+    <!-- ================= PROBLEM ================= -->
+    <section id="problem" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Problem solved</p>
+        <h2>What this project fixes</h2>
+      </div>
+      <div class="three-grid">
+        <article class="panel">
+          <h3>Slow material screening</h3>
+          <p>Testing every candidate in a lab is slow and costly. The model ranks materials from their crystal features in milliseconds.</p>
+        </article>
+        <article class="panel">
+          <h3>Split risk signals</h3>
+          <p>Market, material and asset data sit in separate systems. MatRisk AI joins them on a shared quality index.</p>
+        </article>
+        <article class="panel">
+          <h3>Reactive maintenance</h3>
+          <p>Bridges are repaired after visible damage. Corrosion and fatigue features give an early risk signal instead.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= EXPECT ================= -->
+    <section id="expect" class="section">
+      <div class="section-head">
+        <p class="eyebrow">What to expect</p>
+        <h2>Where the project goes next</h2>
+      </div>
+      <div class="panel expect-panel">
+        <ul class="ticks">
+          <li>A single dashboard for material, commodity and asset risk.</li>
+          <li>Live market and Materials Project refresh on a schedule.</li>
+          <li>Bridge-level failure probability and maintenance planning.</li>
+          <li>Graph neural networks (CGCNN) and physics-informed models for better accuracy.</li>
+          <li>Scenario simulation for price shocks and supply disruption.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section id="gallery" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Images</p>
+        <h2>Materials, commodities and industry</h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="shot">
+          <img src="assets/materials.jpg" alt="Engineering materials and a crystal lattice model" />
+          <figcaption><strong>Materials</strong><span>Alloys, composites and crystal structure.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/commodities.jpg" alt="Copper, aluminium and iron ore with a price chart" />
+          <figcaption><strong>Commodities</strong><span>Metal prices and market volatility.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/infrastructure.jpg" alt="Steel bridge inspected by an engineer at dusk" />
+          <figcaption><strong>Infrastructure</strong><span>Bridges, corrosion and fatigue risk.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/industry.jpg" alt="Steel plant with molten metal and robotic arms" />
+          <figcaption><strong>Industry</strong><span>Production, supply chains and carbon cost.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <main id="step-view" class="hidden"></main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "version": "v20260726_122356",
+  "timestamp": "2026-07-26T12:23:56.057844",
+  "pipeline": "MatRisk AI ETL",
+  "datasets": {
+    "DS1_material_properties": {
+      "rows": 5489,
+      "columns": 20,
+      "missing_values": 38564,
+      "missing_pct": 35.13,
+      "duplicate_rows": 0,
+      "numeric_cols": 16,
+      "categorical_cols": 4
+    },
+    "DS2_commodity_prices_10yr": {
+      "rows": 16072,
+      "columns": 25,
+      "missing_values": 1208,
+      "missing_pct": 0.3,
+      "duplicate_rows": 0,
+      "numeric_cols": 22,
+      "categorical_cols": 3
+    },
+    "DS3_infrastructure_bridges": {
+      "rows": 5000,
+      "columns": 24,
+      "missing_values": 0,
+      "missing_pct": 0.0,
+      "duplicate_rows": 0,
+      "numeric_cols": 18,
+      "categorical_cols": 6
+    },
+    "DS4_crossdomain_features_daily": {
+      "rows": 16072,
+      "columns": 12,
+      "missing_values": 356,
+      "missing_pct": 0.18,
+      "duplicate_rows": 0,
+      "numeric_cols": 10,
+      "categorical_cols": 2
+    },
+    "DS5_element_prices_monthly": {
+      "rows": 528,
+      "columns": 5,
+      "missing_values": 0,
+      "missing_pct": 0.0,
+      "duplicate_rows": 0,
+      "numeric_cols": 3,
+      "categorical_cols": 2
+    },
+    "DS6_historical_failures": {
+      "rows": 2000,
+      "columns": 18,
+      "missing_values": 0,
+      "missing_pct": 0.0,
+      "duplicate_rows": 0,
+      "numeric_cols": 10,
+      "categorical_cols": 8
+    }
+  }
+}

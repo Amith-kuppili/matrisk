@@ -1,0 +1,4 @@
+1. Missing OOF files → FileNotFoundError (train_meta.py:44): train_cgnn.py and train_pinn.py never write OOF CSVs, so models/cgnn_oof.csv/pinn_oof.csv don't exist. Fixed train_meta.py to filter to only existing OOF files and skip gracefully if fewer than 2.
+2. Feature-count mismatch → ValueError in the notebook's meta cell: meta_ridge.pkl was trained on 4 features, but if only some OOF files exist, meta.predict() gets 2 columns. Fixed the notebook to detect the mismatch and retrain a Ridge on whatever base OOF files are available.
+Also replaced the deprecated mean_squared_error(squared=False) with root_mean_squared_error (sklearn ≥1.6 API) in both train_meta.py and the notebook.
+Verified: train_meta.py now runs to completion, and the notebook's meta cell evaluates correctly with a partial set of OOF files.

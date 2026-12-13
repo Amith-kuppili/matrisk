@@ -1,0 +1,311 @@
+[2026-07-26 12:18:26,719] INFO matrisk_etl: ============================================================
+[2026-07-26 12:18:26,719] INFO matrisk_etl: MATRISK AI ETL PIPELINE
+[2026-07-26 12:18:26,720] INFO matrisk_etl: Started at: 2026-07-26 12:18:26
+[2026-07-26 12:18:26,720] INFO matrisk_etl: ============================================================
+[2026-07-26 12:18:26,720] INFO matrisk_etl: ============================================================
+[2026-07-26 12:18:26,720] INFO matrisk_etl: STAGE: Extract raw data from APIs
+[2026-07-26 12:18:26,720] INFO matrisk_etl: ============================================================
+[2026-07-26 12:18:26,733] INFO matrisk_etl: Executing src.api_clients.run()
+[2026-07-26 12:18:29,909] WARNING matrisk_etl.retry: Attempt 1/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/A15nwfbf. Retrying in 1.94s
+[2026-07-26 12:18:34,447] WARNING matrisk_etl.retry: Attempt 2/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/A15nwfbf. Retrying in 2.37s
+[2026-07-26 12:18:39,156] WARNING matrisk_etl.retry: Attempt 3/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/A15nwfbf. Retrying in 4.36s
+[2026-07-26 12:18:45,916] WARNING matrisk_etl.retry: Attempt 4/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/A15nwfbf. Retrying in 8.81s
+[2026-07-26 12:18:56,483] ERROR matrisk_etl.retry: All 5 attempts failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/A15nwfbf
+[2026-07-26 12:18:59,021] WARNING matrisk_etl.retry: Attempt 1/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/AP5yemiB. Retrying in 1.23s
+[2026-07-26 12:19:02,095] WARNING matrisk_etl.retry: Attempt 2/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/AP5yemiB. Retrying in 2.17s
+[2026-07-26 12:19:06,407] WARNING matrisk_etl.retry: Attempt 3/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/AP5yemiB. Retrying in 4.81s
+[2026-07-26 12:19:13,462] WARNING matrisk_etl.retry: Attempt 4/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/AP5yemiB. Retrying in 8.37s
+[2026-07-26 12:19:23,896] ERROR matrisk_etl.retry: All 5 attempts failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/AP5yemiB
+[2026-07-26 12:19:25,856] WARNING matrisk_etl.retry: Attempt 1/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/Abcdefg. Retrying in 1.22s
+[2026-07-26 12:19:29,134] WARNING matrisk_etl.retry: Attempt 2/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/Abcdefg. Retrying in 2.28s
+[2026-07-26 12:19:33,234] WARNING matrisk_etl.retry: Attempt 3/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/Abcdefg. Retrying in 4.59s
+[2026-07-26 12:19:39,678] WARNING matrisk_etl.retry: Attempt 4/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/Abcdefg. Retrying in 8.49s
+[2026-07-26 12:19:50,208] ERROR matrisk_etl.retry: All 5 attempts failed for _fetch_by_id: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/material/Abcdefg
+[2026-07-26 12:19:52,066] WARNING matrisk_etl.retry: Attempt 1/5 failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Fe&limit=3. Retrying in 1.53s
+[2026-07-26 12:19:55,424] WARNING matrisk_etl.retry: Attempt 2/5 failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Fe&limit=3. Retrying in 2.91s
+[2026-07-26 12:20:00,472] WARNING matrisk_etl.retry: Attempt 3/5 failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Fe&limit=3. Retrying in 4.21s
+[2026-07-26 12:20:06,405] WARNING matrisk_etl.retry: Attempt 4/5 failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Fe&limit=3. Retrying in 8.69s
+[2026-07-26 12:20:16,811] ERROR matrisk_etl.retry: All 5 attempts failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Fe&limit=3
+[2026-07-26 12:20:18,692] WARNING matrisk_etl.retry: Attempt 1/5 failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Si&limit=3. Retrying in 1.75s
+[2026-07-26 12:20:22,182] WARNING matrisk_etl.retry: Attempt 2/5 failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Si&limit=3. Retrying in 2.48s
+[2026-07-26 12:20:26,325] WARNING matrisk_etl.retry: Attempt 3/5 failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Si&limit=3. Retrying in 4.46s
+[2026-07-26 12:20:32,815] WARNING matrisk_etl.retry: Attempt 4/5 failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Si&limit=3. Retrying in 8.87s
+[2026-07-26 12:20:43,578] ERROR matrisk_etl.retry: All 5 attempts failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Si&limit=3
+[2026-07-26 12:20:45,592] WARNING matrisk_etl.retry: Attempt 1/5 failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Al2O3&limit=3. Retrying in 1.44s
+[2026-07-26 12:20:49,111] WARNING matrisk_etl.retry: Attempt 2/5 failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Al2O3&limit=3. Retrying in 2.12s
+[2026-07-26 12:20:53,305] WARNING matrisk_etl.retry: Attempt 3/5 failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Al2O3&limit=3. Retrying in 4.76s
+[2026-07-26 12:20:59,909] WARNING matrisk_etl.retry: Attempt 4/5 failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Al2O3&limit=3. Retrying in 8.65s
+[2026-07-26 12:21:11,008] ERROR matrisk_etl.retry: All 5 attempts failed for _search_by_composition: 404 Client Error: Not Found for url: https://aflowlib.duke.edu/api/search?composition=Al2O3&limit=3
+[2026-07-26 12:21:12,657] WARNING matrisk_etl.retry: Attempt 1/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://oqmd.org/api/v1/materials/oqmd-173. Retrying in 1.47s
+[2026-07-26 12:21:18,897] WARNING matrisk_etl.retry: Attempt 2/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://oqmd.org/api/v1/materials/oqmd-173. Retrying in 2.17s
+[2026-07-26 12:21:22,937] WARNING matrisk_etl.retry: Attempt 3/5 failed for _fetch_by_id: 404 Client Error: Not Found for url: https://oqmd.org/api/v1/materials/oqmd-173. Retrying in 4.74s
+[2026-07-26 12:22:02,496] INFO matrisk_etl: ============================================================
+[2026-07-26 12:22:02,496] INFO matrisk_etl: MATRISK AI ETL PIPELINE
+[2026-07-26 12:22:02,496] INFO matrisk_etl: Started at: 2026-07-26 12:22:02
+[2026-07-26 12:22:02,496] INFO matrisk_etl: ============================================================
+[2026-07-26 12:22:02,496] INFO matrisk_etl: ============================================================
+[2026-07-26 12:22:02,496] INFO matrisk_etl: STAGE: Extract raw data from APIs
+[2026-07-26 12:22:02,496] INFO matrisk_etl: ============================================================
+[2026-07-26 12:22:02,498] INFO matrisk_etl: Executing src.api_clients.run()
+[2026-07-26 12:22:46,344] INFO matrisk_etl: Stage 'Extract raw data from APIs' completed in 43.85s
+[2026-07-26 12:22:46,344] INFO matrisk_etl: ============================================================
+[2026-07-26 12:22:46,344] INFO matrisk_etl: STAGE: Parse FHWA bridge inventory
+[2026-07-26 12:22:46,344] INFO matrisk_etl: ============================================================
+[2026-07-26 12:22:46,350] INFO matrisk_etl: Executing src.data_extraction.run()
+[2026-07-26 12:23:48,167] INFO matrisk_etl: Stage 'Parse FHWA bridge inventory' completed in 61.82s
+[2026-07-26 12:23:48,167] INFO matrisk_etl: ============================================================
+[2026-07-26 12:23:48,167] INFO matrisk_etl: STAGE: Feature engineering & dataset production
+[2026-07-26 12:23:48,167] INFO matrisk_etl: ============================================================
+[2026-07-26 12:23:48,178] INFO matrisk_etl: Executing src.features.run()
+[2026-07-26 12:23:49,909] INFO matrisk_etl: Stage 'Feature engineering & dataset production' completed in 1.73s
+[2026-07-26 12:23:49,909] INFO matrisk_etl: ============================================================
+[2026-07-26 12:23:49,909] INFO matrisk_etl: STAGE: Data validation & quality report
+[2026-07-26 12:23:49,909] INFO matrisk_etl: ============================================================
+[2026-07-26 12:23:49,912] INFO matrisk_etl: Executing src.data_validation.run()
+[2026-07-26 12:23:50,804] INFO matrisk_etl: Stage 'Data validation & quality report' completed in 0.89s
+[2026-07-26 12:23:50,804] INFO matrisk_etl: ============================================================
+[2026-07-26 12:23:50,804] INFO matrisk_etl: STAGE: Load to PostgreSQL
+[2026-07-26 12:23:50,804] INFO matrisk_etl: ============================================================
+[2026-07-26 12:23:50,809] INFO matrisk_etl: Executing src.db_loader.run()
+[2026-07-26 12:23:55,837] INFO matrisk_etl: Stage 'Load to PostgreSQL' completed in 5.03s
+[2026-07-26 12:23:55,837] INFO matrisk_etl: ============================================================
+[2026-07-26 12:23:55,838] INFO matrisk_etl: STAGE: MLflow tracking & versioning
+[2026-07-26 12:23:55,838] INFO matrisk_etl: ============================================================
+[2026-07-26 12:23:55,850] INFO matrisk_etl: Executing src.mlflow_tracking.run()
+[2026-07-26 12:23:56,274] INFO matrisk_etl: Stage 'MLflow tracking & versioning' completed in 0.42s
+[2026-07-26 12:23:56,275] INFO matrisk_etl: ============================================================
+[2026-07-26 12:23:56,276] INFO matrisk_etl: PIPELINE SUMMARY
+[2026-07-26 12:23:56,277] INFO matrisk_etl: ============================================================
+[2026-07-26 12:23:56,278] INFO matrisk_etl:   Extract raw data from APIs               [PASS]
+[2026-07-26 12:23:56,279] INFO matrisk_etl:   Parse FHWA bridge inventory              [PASS]
+[2026-07-26 12:23:56,279] INFO matrisk_etl:   Feature engineering & dataset production [PASS]
+[2026-07-26 12:23:56,279] INFO matrisk_etl:   Data validation & quality report         [PASS]
+[2026-07-26 12:23:56,279] INFO matrisk_etl:   Load to PostgreSQL                       [PASS]
+[2026-07-26 12:23:56,279] INFO matrisk_etl:   MLflow tracking & versioning             [PASS]
+[2026-07-26 12:23:56,280] INFO matrisk_etl: ------------------------------------------------------------
+[2026-07-26 12:23:56,280] INFO matrisk_etl:   DS1_material_properties.csv                      482.6 KB
+[2026-07-26 12:23:56,281] INFO matrisk_etl:   DS2_commodity_prices_10yr.csv                   6924.6 KB
+[2026-07-26 12:23:56,281] INFO matrisk_etl:   DS3_infrastructure_bridges.csv                   755.2 KB
+[2026-07-26 12:23:56,282] INFO matrisk_etl:   DS4_crossdomain_features_daily.csv              1928.6 KB
+[2026-07-26 12:23:56,282] INFO matrisk_etl:   DS5_element_prices_monthly.csv                    25.4 KB
+[2026-07-26 12:23:56,282] INFO matrisk_etl:   DS6_historical_failures.csv                      275.8 KB
+[2026-07-26 12:23:56,283] INFO matrisk_etl: ============================================================
+[2026-07-26 12:23:56,283] INFO matrisk_etl: Pipeline finished at: 2026-07-26 12:23:56
+[2026-07-26 12:23:56,283] INFO matrisk_etl: Overall: ALL STAGES COMPLETED
+[2026-07-26 12:23:56,283] INFO matrisk_etl: ============================================================
+[2026-07-27 23:01:45,726] INFO matrisk_etl: ============================================================
+[2026-07-27 23:01:45,735] INFO matrisk_etl: MATRISK AI ETL PIPELINE
+[2026-07-27 23:01:45,735] INFO matrisk_etl: Started at: 2026-07-27 23:01:45
+[2026-07-27 23:01:45,735] INFO matrisk_etl: ============================================================
+[2026-07-27 23:01:45,736] INFO matrisk_etl: ============================================================
+[2026-07-27 23:01:45,736] INFO matrisk_etl: STAGE: Extract raw data from APIs
+[2026-07-27 23:01:45,736] INFO matrisk_etl: ============================================================
+[2026-07-27 23:01:45,738] INFO matrisk_etl: Executing src.api_clients.run()
+[2026-07-27 23:02:50,375] INFO matrisk_etl: Stage 'Extract raw data from APIs' completed in 64.64s
+[2026-07-27 23:02:50,375] INFO matrisk_etl: ============================================================
+[2026-07-27 23:02:50,375] INFO matrisk_etl: STAGE: Parse FHWA bridge inventory
+[2026-07-27 23:02:50,375] INFO matrisk_etl: ============================================================
+[2026-07-27 23:02:50,388] INFO matrisk_etl: Executing src.data_extraction.run()
+[2026-07-27 23:03:53,599] INFO matrisk_etl: Stage 'Parse FHWA bridge inventory' completed in 63.21s
+[2026-07-27 23:03:53,600] INFO matrisk_etl: ============================================================
+[2026-07-27 23:03:53,600] INFO matrisk_etl: STAGE: Feature engineering & dataset production
+[2026-07-27 23:03:53,600] INFO matrisk_etl: ============================================================
+[2026-07-27 23:03:53,602] INFO matrisk_etl: Executing src.features.run()
+[2026-07-27 23:03:55,912] INFO matrisk_etl: Stage 'Feature engineering & dataset production' completed in 2.31s
+[2026-07-27 23:03:55,913] INFO matrisk_etl: ============================================================
+[2026-07-27 23:03:55,913] INFO matrisk_etl: STAGE: Data validation & quality report
+[2026-07-27 23:03:55,913] INFO matrisk_etl: ============================================================
+[2026-07-27 23:03:55,914] INFO matrisk_etl: Executing src.data_validation.run()
+[2026-07-27 23:03:57,058] INFO matrisk_etl: Stage 'Data validation & quality report' completed in 1.14s
+[2026-07-27 23:03:57,058] INFO matrisk_etl: ============================================================
+[2026-07-27 23:03:57,058] INFO matrisk_etl: STAGE: Load to PostgreSQL
+[2026-07-27 23:03:57,058] INFO matrisk_etl: ============================================================
+[2026-07-27 23:03:57,061] INFO matrisk_etl: Executing src.db_loader.run()
+[2026-07-27 23:04:05,325] INFO matrisk_etl: Stage 'Load to PostgreSQL' completed in 8.26s
+[2026-07-27 23:04:05,326] INFO matrisk_etl: ============================================================
+[2026-07-27 23:04:05,326] INFO matrisk_etl: STAGE: MLflow tracking & versioning
+[2026-07-27 23:04:05,326] INFO matrisk_etl: ============================================================
+[2026-07-27 23:04:05,329] INFO matrisk_etl: Executing src.mlflow_tracking.run()
+[2026-07-27 23:04:05,977] INFO matrisk_etl: Stage 'MLflow tracking & versioning' completed in 0.65s
+[2026-07-27 23:04:05,978] INFO matrisk_etl: ============================================================
+[2026-07-27 23:04:05,978] INFO matrisk_etl: PIPELINE SUMMARY
+[2026-07-27 23:04:05,978] INFO matrisk_etl: ============================================================
+[2026-07-27 23:04:05,978] INFO matrisk_etl:   Extract raw data from APIs               [PASS]
+[2026-07-27 23:04:05,978] INFO matrisk_etl:   Parse FHWA bridge inventory              [PASS]
+[2026-07-27 23:04:05,978] INFO matrisk_etl:   Feature engineering & dataset production [PASS]
+[2026-07-27 23:04:05,979] INFO matrisk_etl:   Data validation & quality report         [PASS]
+[2026-07-27 23:04:05,979] INFO matrisk_etl:   Load to PostgreSQL                       [PASS]
+[2026-07-27 23:04:05,980] INFO matrisk_etl:   MLflow tracking & versioning             [PASS]
+[2026-07-27 23:04:05,980] INFO matrisk_etl: ------------------------------------------------------------
+[2026-07-27 23:04:05,980] INFO matrisk_etl:   DS1_material_properties.csv                      740.6 KB
+[2026-07-27 23:04:05,981] INFO matrisk_etl:   DS2_commodity_prices_10yr.csv                  10749.2 KB
+[2026-07-27 23:04:05,981] INFO matrisk_etl:   DS3_infrastructure_bridges.csv                   755.2 KB
+[2026-07-27 23:04:05,982] INFO matrisk_etl:   DS4_crossdomain_features_daily.csv              3128.6 KB
+[2026-07-27 23:04:05,982] INFO matrisk_etl:   DS5_element_prices_monthly.csv                    47.2 KB
+[2026-07-27 23:04:05,982] INFO matrisk_etl:   DS6_historical_failures.csv                      275.8 KB
+[2026-07-27 23:04:05,982] INFO matrisk_etl: ============================================================
+[2026-07-27 23:04:05,983] INFO matrisk_etl: Pipeline finished at: 2026-07-27 23:04:05
+[2026-07-27 23:04:05,983] INFO matrisk_etl: Overall: ALL STAGES COMPLETED
+[2026-07-27 23:04:05,983] INFO matrisk_etl: ============================================================
+[2026-07-27 23:08:55,980] INFO matrisk_etl: ============================================================
+[2026-07-27 23:08:55,982] INFO matrisk_etl: MATRISK AI ETL PIPELINE
+[2026-07-27 23:08:55,982] INFO matrisk_etl: Started at: 2026-07-27 23:08:55
+[2026-07-27 23:08:55,982] INFO matrisk_etl: ============================================================
+[2026-07-27 23:08:55,982] INFO matrisk_etl: ============================================================
+[2026-07-27 23:08:55,982] INFO matrisk_etl: STAGE: Extract raw data from APIs
+[2026-07-27 23:08:55,983] INFO matrisk_etl: ============================================================
+[2026-07-27 23:08:55,985] INFO matrisk_etl: Executing src.api_clients.run()
+[2026-07-27 23:09:27,893] INFO matrisk_etl: Stage 'Extract raw data from APIs' completed in 31.91s
+[2026-07-27 23:09:27,893] INFO matrisk_etl: ============================================================
+[2026-07-27 23:09:27,893] INFO matrisk_etl: STAGE: Parse FHWA bridge inventory
+[2026-07-27 23:09:27,893] INFO matrisk_etl: ============================================================
+[2026-07-27 23:09:27,905] INFO matrisk_etl: Executing src.data_extraction.run()
+[2026-07-27 23:10:28,732] INFO matrisk_etl: Stage 'Parse FHWA bridge inventory' completed in 60.83s
+[2026-07-27 23:10:28,732] INFO matrisk_etl: ============================================================
+[2026-07-27 23:10:28,733] INFO matrisk_etl: STAGE: Feature engineering & dataset production
+[2026-07-27 23:10:28,733] INFO matrisk_etl: ============================================================
+[2026-07-27 23:10:28,735] INFO matrisk_etl: Executing src.features.run()
+[2026-07-27 23:10:31,494] INFO matrisk_etl: Stage 'Feature engineering & dataset production' completed in 2.76s
+[2026-07-27 23:10:31,494] INFO matrisk_etl: ============================================================
+[2026-07-27 23:10:31,494] INFO matrisk_etl: STAGE: Data validation & quality report
+[2026-07-27 23:10:31,494] INFO matrisk_etl: ============================================================
+[2026-07-27 23:10:31,505] INFO matrisk_etl: Executing src.data_validation.run()
+[2026-07-27 23:10:32,795] INFO matrisk_etl: Stage 'Data validation & quality report' completed in 1.29s
+[2026-07-27 23:10:32,796] INFO matrisk_etl: ============================================================
+[2026-07-27 23:10:32,796] INFO matrisk_etl: STAGE: Load to PostgreSQL
+[2026-07-27 23:10:32,796] INFO matrisk_etl: ============================================================
+[2026-07-27 23:10:32,798] INFO matrisk_etl: Executing src.db_loader.run()
+[2026-07-27 23:10:41,280] INFO matrisk_etl: Stage 'Load to PostgreSQL' completed in 8.48s
+[2026-07-27 23:10:41,280] INFO matrisk_etl: ============================================================
+[2026-07-27 23:10:41,280] INFO matrisk_etl: STAGE: MLflow tracking & versioning
+[2026-07-27 23:10:41,281] INFO matrisk_etl: ============================================================
+[2026-07-27 23:10:41,288] INFO matrisk_etl: Executing src.mlflow_tracking.run()
+[2026-07-27 23:10:41,931] INFO matrisk_etl: Stage 'MLflow tracking & versioning' completed in 0.64s
+[2026-07-27 23:10:41,931] INFO matrisk_etl: ============================================================
+[2026-07-27 23:10:41,932] INFO matrisk_etl: PIPELINE SUMMARY
+[2026-07-27 23:10:41,932] INFO matrisk_etl: ============================================================
+[2026-07-27 23:10:41,932] INFO matrisk_etl:   Extract raw data from APIs               [PASS]
+[2026-07-27 23:10:41,932] INFO matrisk_etl:   Parse FHWA bridge inventory              [PASS]
+[2026-07-27 23:10:41,932] INFO matrisk_etl:   Feature engineering & dataset production [PASS]
+[2026-07-27 23:10:41,932] INFO matrisk_etl:   Data validation & quality report         [PASS]
+[2026-07-27 23:10:41,932] INFO matrisk_etl:   Load to PostgreSQL                       [PASS]
+[2026-07-27 23:10:41,933] INFO matrisk_etl:   MLflow tracking & versioning             [PASS]
+[2026-07-27 23:10:41,933] INFO matrisk_etl: ------------------------------------------------------------
+[2026-07-27 23:10:41,933] INFO matrisk_etl:   DS1_material_properties.csv                      740.6 KB
+[2026-07-27 23:10:41,934] INFO matrisk_etl:   DS2_commodity_prices_10yr.csv                  10749.7 KB
+[2026-07-27 23:10:41,934] INFO matrisk_etl:   DS3_infrastructure_bridges.csv                   755.2 KB
+[2026-07-27 23:10:41,935] INFO matrisk_etl:   DS4_crossdomain_features_daily.csv              3128.6 KB
+[2026-07-27 23:10:41,935] INFO matrisk_etl:   DS5_element_prices_monthly.csv                    47.2 KB
+[2026-07-27 23:10:41,936] INFO matrisk_etl:   DS6_historical_failures.csv                      275.8 KB
+[2026-07-27 23:10:41,936] INFO matrisk_etl: ============================================================
+[2026-07-27 23:10:41,936] INFO matrisk_etl: Pipeline finished at: 2026-07-27 23:10:41
+[2026-07-27 23:10:41,936] INFO matrisk_etl: Overall: ALL STAGES COMPLETED
+[2026-07-27 23:10:41,936] INFO matrisk_etl: ============================================================
+[2026-07-31 21:31:53,688] INFO matrisk_etl: ============================================================
+[2026-07-31 21:31:53,689] INFO matrisk_etl: MATRISK AI ETL PIPELINE
+[2026-07-31 21:31:53,690] INFO matrisk_etl: Started at: 2026-07-31 21:31:53
+[2026-07-31 21:31:53,691] INFO matrisk_etl: ============================================================
+[2026-07-31 21:31:53,691] INFO matrisk_etl: ============================================================
+[2026-07-31 21:31:53,692] INFO matrisk_etl: STAGE: Extract raw data from APIs
+[2026-07-31 21:31:53,692] INFO matrisk_etl: ============================================================
+[2026-07-31 21:31:53,697] INFO matrisk_etl: Executing src.api_clients.run()
+[2026-07-31 21:32:03,084] INFO matrisk_etl: Stage 'Extract raw data from APIs' completed in 9.39s
+[2026-07-31 21:32:03,085] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:03,086] INFO matrisk_etl: STAGE: Parse FHWA bridge inventory
+[2026-07-31 21:32:03,086] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:03,090] INFO matrisk_etl: Executing src.data_extraction.run()
+[2026-07-31 21:32:16,134] INFO matrisk_etl: Stage 'Parse FHWA bridge inventory' completed in 13.04s
+[2026-07-31 21:32:16,135] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:16,135] INFO matrisk_etl: STAGE: Feature engineering & dataset production
+[2026-07-31 21:32:16,136] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:16,141] INFO matrisk_etl: Executing src.features.run()
+[2026-07-31 21:32:20,002] ERROR matrisk_etl: Stage 'Feature engineering & dataset production' FAILED: No module named 'pandas' — continuing pipeline
+[2026-07-31 21:32:20,002] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:20,003] INFO matrisk_etl: STAGE: Data validation & quality report
+[2026-07-31 21:32:20,003] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:20,008] INFO matrisk_etl: Executing src.data_validation.run()
+[2026-07-31 21:32:20,018] ERROR matrisk_etl: Stage 'Data validation & quality report' FAILED: No module named 'pandas' — continuing pipeline
+[2026-07-31 21:32:20,018] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:20,019] INFO matrisk_etl: STAGE: Load to PostgreSQL
+[2026-07-31 21:32:20,019] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:20,025] INFO matrisk_etl: Executing src.db_loader.run()
+[2026-07-31 21:32:20,034] ERROR matrisk_etl: Stage 'Load to PostgreSQL' FAILED: No module named 'pandas' — continuing pipeline
+[2026-07-31 21:32:20,034] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:20,035] INFO matrisk_etl: STAGE: MLflow tracking & versioning
+[2026-07-31 21:32:20,035] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:20,041] INFO matrisk_etl: Executing src.mlflow_tracking.run()
+[2026-07-31 21:32:20,051] ERROR matrisk_etl: Stage 'MLflow tracking & versioning' FAILED: No module named 'pandas' — continuing pipeline
+[2026-07-31 21:32:20,051] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:20,052] INFO matrisk_etl: PIPELINE SUMMARY
+[2026-07-31 21:32:20,052] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:20,052] INFO matrisk_etl:   Extract raw data from APIs               [PASS]
+[2026-07-31 21:32:20,053] INFO matrisk_etl:   Parse FHWA bridge inventory              [PASS]
+[2026-07-31 21:32:20,053] INFO matrisk_etl:   Feature engineering & dataset production [SKIP/FAIL]
+[2026-07-31 21:32:20,053] INFO matrisk_etl:   Data validation & quality report         [SKIP/FAIL]
+[2026-07-31 21:32:20,054] INFO matrisk_etl:   Load to PostgreSQL                       [SKIP/FAIL]
+[2026-07-31 21:32:20,054] INFO matrisk_etl:   MLflow tracking & versioning             [SKIP/FAIL]
+[2026-07-31 21:32:20,055] INFO matrisk_etl: ------------------------------------------------------------
+[2026-07-31 21:32:20,055] WARNING matrisk_etl:   DS1_material_properties.csv                   NOT FOUND
+[2026-07-31 21:32:20,056] WARNING matrisk_etl:   DS2_commodity_prices_10yr.csv                 NOT FOUND
+[2026-07-31 21:32:20,056] WARNING matrisk_etl:   DS3_infrastructure_bridges.csv                NOT FOUND
+[2026-07-31 21:32:20,057] WARNING matrisk_etl:   DS4_crossdomain_features_daily.csv            NOT FOUND
+[2026-07-31 21:32:20,057] WARNING matrisk_etl:   DS5_element_prices_monthly.csv                NOT FOUND
+[2026-07-31 21:32:20,058] WARNING matrisk_etl:   DS6_historical_failures.csv                   NOT FOUND
+[2026-07-31 21:32:20,058] INFO matrisk_etl: ============================================================
+[2026-07-31 21:32:20,059] INFO matrisk_etl: Pipeline finished at: 2026-07-31 21:32:20
+[2026-07-31 21:32:20,059] INFO matrisk_etl: Overall: COMPLETED WITH WARNINGS
+[2026-07-31 21:32:20,060] INFO matrisk_etl: ============================================================
+[2026-07-31 21:33:21,438] INFO matrisk_etl: ============================================================
+[2026-07-31 21:33:21,440] INFO matrisk_etl: MATRISK AI ETL PIPELINE
+[2026-07-31 21:33:21,440] INFO matrisk_etl: Started at: 2026-07-31 21:33:21
+[2026-07-31 21:33:21,440] INFO matrisk_etl: ============================================================
+[2026-07-31 21:33:21,440] INFO matrisk_etl: ============================================================
+[2026-07-31 21:33:21,440] INFO matrisk_etl: STAGE: Extract raw data from APIs
+[2026-07-31 21:33:21,441] INFO matrisk_etl: ============================================================
+[2026-07-31 21:33:21,443] INFO matrisk_etl: Executing src.api_clients.run()
+[2026-07-31 21:35:27,744] INFO matrisk_etl: Stage 'Extract raw data from APIs' completed in 126.30s
+[2026-07-31 21:35:27,744] INFO matrisk_etl: ============================================================
+[2026-07-31 21:35:27,744] INFO matrisk_etl: STAGE: Parse FHWA bridge inventory
+[2026-07-31 21:35:27,745] INFO matrisk_etl: ============================================================
+[2026-07-31 21:35:27,746] INFO matrisk_etl: Executing src.data_extraction.run()
+[2026-07-31 21:37:14,731] INFO matrisk_etl: Stage 'Parse FHWA bridge inventory' completed in 106.98s
+[2026-07-31 21:37:14,731] INFO matrisk_etl: ============================================================
+[2026-07-31 21:37:14,732] INFO matrisk_etl: STAGE: Feature engineering & dataset production
+[2026-07-31 21:37:14,732] INFO matrisk_etl: ============================================================
+[2026-07-31 21:37:14,741] INFO matrisk_etl: Executing src.features.run()
+[2026-07-31 21:37:16,860] INFO matrisk_etl: Stage 'Feature engineering & dataset production' completed in 2.12s
+[2026-07-31 21:37:16,860] INFO matrisk_etl: ============================================================
+[2026-07-31 21:37:16,860] INFO matrisk_etl: STAGE: Data validation & quality report
+[2026-07-31 21:37:16,860] INFO matrisk_etl: ============================================================
+[2026-07-31 21:37:16,871] INFO matrisk_etl: Executing src.data_validation.run()
+[2026-07-31 21:37:17,362] INFO matrisk_etl: Stage 'Data validation & quality report' completed in 0.49s
+[2026-07-31 21:37:17,362] INFO matrisk_etl: ============================================================
+[2026-07-31 21:37:17,362] INFO matrisk_etl: STAGE: Load to PostgreSQL
+[2026-07-31 21:37:17,363] INFO matrisk_etl: ============================================================
+[2026-07-31 21:37:17,364] INFO matrisk_etl: Executing src.db_loader.run()
+[2026-07-31 21:37:23,556] INFO matrisk_etl: Stage 'Load to PostgreSQL' completed in 6.19s
+[2026-07-31 21:37:23,557] INFO matrisk_etl: ============================================================
+[2026-07-31 21:37:23,557] INFO matrisk_etl: STAGE: MLflow tracking & versioning
+[2026-07-31 21:37:23,557] INFO matrisk_etl: ============================================================
+[2026-07-31 21:37:23,568] INFO matrisk_etl: Executing src.mlflow_tracking.run()
+[2026-07-31 21:37:24,087] INFO matrisk_etl: Stage 'MLflow tracking & versioning' completed in 0.52s
+[2026-07-31 21:37:24,087] INFO matrisk_etl: ============================================================
+[2026-07-31 21:37:24,087] INFO matrisk_etl: PIPELINE SUMMARY
+[2026-07-31 21:37:24,087] INFO matrisk_etl: ============================================================
+[2026-07-31 21:37:24,087] INFO matrisk_etl:   Extract raw data from APIs               [PASS]
+[2026-07-31 21:37:24,088] INFO matrisk_etl:   Parse FHWA bridge inventory              [PASS]
+[2026-07-31 21:37:24,088] INFO matrisk_etl:   Feature engineering & dataset production [PASS]
+[2026-07-31 21:37:24,088] INFO matrisk_etl:   Data validation & quality report         [PASS]
+[2026-07-31 21:37:24,088] INFO matrisk_etl:   Load to PostgreSQL                       [PASS]
+[2026-07-31 21:37:24,088] INFO matrisk_etl:   MLflow tracking & versioning             [PASS]
+[2026-07-31 21:37:24,088] INFO matrisk_etl: ------------------------------------------------------------
+[2026-07-31 21:37:24,089] INFO matrisk_etl:   DS1_material_properties.csv                        0.8 KB
+[2026-07-31 21:37:24,089] INFO matrisk_etl:   DS2_commodity_prices_10yr.csv                  10751.0 KB
+[2026-07-31 21:37:24,089] INFO matrisk_etl:   DS3_infrastructure_bridges.csv                   755.2 KB
+[2026-07-31 21:37:24,090] INFO matrisk_etl:   DS4_crossdomain_features_daily.csv              3128.6 KB
+[2026-07-31 21:37:24,090] INFO matrisk_etl:   DS5_element_prices_monthly.csv                    47.0 KB
+[2026-07-31 21:37:24,090] INFO matrisk_etl:   DS6_historical_failures.csv                      275.8 KB
+[2026-07-31 21:37:24,090] INFO matrisk_etl: ============================================================
+[2026-07-31 21:37:24,091] INFO matrisk_etl: Pipeline finished at: 2026-07-31 21:37:24
+[2026-07-31 21:37:24,091] INFO matrisk_etl: Overall: ALL STAGES COMPLETED
+[2026-07-31 21:37:24,091] INFO matrisk_etl: ============================================================

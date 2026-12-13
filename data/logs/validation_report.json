@@ -1,0 +1,327 @@
+{
+  "timestamp": "2026-07-31T21:37:16.874982",
+  "project": "MatRisk AI ETL Pipeline",
+  "datasets": {
+    "DS1_material_properties": {
+      "row_count": {
+        "value": 14,
+        "status": "PASS"
+      },
+      "columns": {
+        "expected": "material_id,formula,crystal_system,formation_energy_per_atom_eV,band_gap_eV,density,is_metal",
+        "actual": [
+          "material_id",
+          "formula",
+          "n_elements",
+          "crystal_system",
+          "spacegroup_number",
+          "category",
+          "formation_energy_per_atom_eV",
+          "energy_above_hull_eV",
+          "band_gap_eV",
+          "is_metal",
+          "density",
+          "bulk_modulus_GPa",
+          "shear_modulus_GPa",
+          "youngs_modulus_GPa",
+          "poisson_ratio",
+          "magnetic_ordering",
+          "thermal_conductivity_WmK",
+          "elastic_anisotropy",
+          "volume",
+          "num_sites"
+        ],
+        "status": "PASS"
+      },
+      "numeric_fields": {
+        "formation_energy_per_atom_eV": {
+          "column": "formation_energy_per_atom_eV",
+          "count": 14,
+          "missing": 14,
+          "missing_pct": 100.0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "std": null,
+          "status": "PASS"
+        },
+        "band_gap_eV": {
+          "column": "band_gap_eV",
+          "count": 14,
+          "missing": 14,
+          "missing_pct": 100.0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "std": null,
+          "status": "PASS"
+        },
+        "density": {
+          "column": "density",
+          "count": 14,
+          "missing": 14,
+          "missing_pct": 100.0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "std": null,
+          "status": "PASS"
+        },
+        "bulk_modulus_GPa": {
+          "column": "bulk_modulus_GPa",
+          "count": 14,
+          "missing": 14,
+          "missing_pct": 100.0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "std": null,
+          "status": "PASS"
+        },
+        "shear_modulus_GPa": {
+          "column": "shear_modulus_GPa",
+          "count": 14,
+          "missing": 14,
+          "missing_pct": 100.0,
+          "min": null,
+          "max": null,
+          "mean": null,
+          "std": null,
+          "status": "PASS"
+        }
+      },
+      "metal_pct": {
+        "value": "nan% metals",
+        "status": "PASS"
+      },
+      "overall_status": "PASS"
+    },
+    "DS2_commodity_prices_10yr": {
+      "row_count": {
+        "value": 26079,
+        "status": "PASS"
+      },
+      "commodities": {
+        "count": 8,
+        "list": [
+          "Aluminium",
+          "Cobalt",
+          "Copper",
+          "Gold",
+          "Iron_Ore",
+          "Lithium",
+          "Nickel",
+          "Steel_HRC"
+        ]
+      },
+      "date_range": {
+        "min": "2014-01-01 00:00:00",
+        "max": "2026-07-31 00:00:00",
+        "status": "PASS"
+      },
+      "numeric_fields": {
+        "open": {
+          "column": "open",
+          "count": 26079,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "min": 2.069499969482422,
+          "max": 42844.4292804553,
+          "mean": 10954.59329346752,
+          "std": 13077.676921081405,
+          "status": "PASS"
+        },
+        "high": {
+          "column": "high",
+          "count": 26079,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "min": 2.07699990272522,
+          "max": 42886.86746005972,
+          "mean": 11039.00052294593,
+          "std": 13183.29612580038,
+          "status": "PASS"
+        },
+        "low": {
+          "column": "low",
+          "count": 26079,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "min": 2.059499979019165,
+          "max": 42531.38001559354,
+          "mean": 10869.404933713255,
+          "std": 12971.129815025344,
+          "status": "PASS"
+        },
+        "close": {
+          "column": "close",
+          "count": 26079,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "min": 2.06850004196167,
+          "max": 42674.25407200051,
+          "mean": 10954.28336816528,
+          "std": 13076.678846147643,
+          "status": "PASS"
+        },
+        "volume": {
+          "column": "volume",
+          "count": 26079,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "min": 0.0,
+          "max": 386334.0,
+          "mean": 3770.314774339507,
+          "std": 9354.423422503949,
+          "status": "PASS"
+        },
+        "daily_return": {
+          "column": "daily_return",
+          "count": 26079,
+          "missing": 8,
+          "missing_pct": 0.03,
+          "min": -0.2225314196725883,
+          "max": 0.3680926916221034,
+          "mean": 0.0004175668045316831,
+          "std": 0.0226917002072988,
+          "status": "PASS"
+        }
+      },
+      "derived_features": {
+        "expected": [
+          "sma_21",
+          "sma_63",
+          "rsi_14",
+          "macd",
+          "momentum_10d",
+          "bollinger_upper"
+        ],
+        "present": [
+          "sma_21",
+          "sma_63",
+          "rsi_14",
+          "macd",
+          "momentum_10d",
+          "bollinger_upper"
+        ],
+        "missing": []
+      },
+      "overall_status": "PASS"
+    },
+    "DS3_infrastructure_bridges": {
+      "row_count": {
+        "value": 5000,
+        "status": "PASS"
+      },
+      "columns_identifiers": {
+        "present": [
+          "bridge_id",
+          "bridge_type",
+          "material",
+          "location"
+        ],
+        "missing": []
+      },
+      "columns_temporal": {
+        "present": [
+          "year_built",
+          "age_years",
+          "last_inspection_date"
+        ],
+        "missing": []
+      },
+      "columns_structural": {
+        "present": [
+          "condition_rating",
+          "structurally_deficient",
+          "adt",
+          "deck_area_sqft"
+        ],
+        "missing": []
+      },
+      "columns_financial": {
+        "present": [
+          "replacement_cost_M",
+          "loan_outstanding_M",
+          "insurance_premium_K_yr"
+        ],
+        "missing": []
+      },
+      "condition_distribution": {
+        "8": 763,
+        "3": 743,
+        "5": 726,
+        "9": 700,
+        "4": 692,
+        "6": 689,
+        "7": 687
+      },
+      "overall_status": "PASS"
+    },
+    "DS4_crossdomain_features_daily": {
+      "row_count": {
+        "value": 26079,
+        "status": "PASS"
+      },
+      "required_columns": {
+        "present": [
+          "date",
+          "commodity",
+          "mqi",
+          "supply_disruption_prob",
+          "substitution_elasticity",
+          "green_premium_per_kg",
+          "carbon_intensity_virgin",
+          "carbon_intensity_recycled"
+        ],
+        "missing": []
+      },
+      "overall_status": "PASS"
+    },
+    "DS5_element_prices_monthly": {
+      "row_count": {
+        "value": 1008,
+        "status": "PASS"
+      },
+      "elements": {
+        "count": 7,
+        "list": [
+          "Al",
+          "Co",
+          "Cu",
+          "Au",
+          "Fe",
+          "Li",
+          "Ni"
+        ]
+      },
+      "overall_status": "PASS"
+    },
+    "DS6_historical_failures": {
+      "row_count": {
+        "value": 2000,
+        "status": "PASS"
+      },
+      "year_range": {
+        "min": 2000,
+        "max": 2024,
+        "total_events": 2000
+      },
+      "severity_distribution": {
+        "Major": 980,
+        "Minor": 600,
+        "Catastrophic": 420
+      },
+      "prediction_rate": {
+        "value": "25.8%",
+        "status": "PASS"
+      },
+      "overall_status": "PASS"
+    }
+  },
+  "summary": {
+    "total_datasets": 6,
+    "passed": 6,
+    "failed": 0
+  }
+}
