@@ -22,6 +22,129 @@ const escapeHtml = (s) =>
 
 /* ---------------------------------------------------------------- metrics */
 
+let dashboardCharts = null;
+
+async function loadDashboardCharts() {
+  if (dashboardCharts) return dashboardCharts;
+  try {
+    const res = await fetch("/data/charts");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    dashboardCharts = await res.json();
+    return dashboardCharts;
+  } catch (err) {
+    return null;
+  }
+}
+
+function drawBarChart(canvas, items, options = {}) {
+  if (!canvas || !items.length) return;
+  const rect = canvas.getBoundingRect?.() || canvas.getBoundingClientRect();
+  const width = Math.max(300, rect.width || canvas.parentElement?.clientWidth || 600);
+  const height = options.height || 260;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+  ctx.clearRect(0, 0, width, height);
+
+  const margin = { top: 18, right: 18, bottom: 52, left: 58 };
+  const chartWidth = width - margin.left - margin.right;
+  const chartHeight = height - margin.top - margin.bottom;
+  const maxValue = Math.max(...items.map((item) => item.value), 1);
+
+  ctx.font = "11px Inter, sans-serif";
+  ctx.strokeStyle = "rgba(120,160,210,.14)";
+  ctx.fillStyle = "#93a3ba";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+
+  for (let tick = 0; tick <= 4; tick++) {
+    const y = margin.top + chartHeight - (tick / 4) * chartHeight;
+    ctx.beginPath();
+    ctx.moveTo(margin.left, y);
+    ctx.lineTo(width - margin.right, y);
+    ctx.stroke();
+    ctx.fillText(Math.round((tick / 4) * maxValue).toLocaleString("en-US"), margin.left - 8, y);
+  }
+
+  const slot = chartWidth / items.length;
+  const barWidth = Math.min(48, slot * 0.58);
+  items.forEach((item, index) => {
+    const barHeight = (item.value / maxValue) * chartHeight;
+    const x = margin.left + index * slot + (slot - barWidth) / 2;
+    const y = margin.top + chartHeight - barHeight;
+    ctx.fillStyle = item.color || "#38e0c4";
+    ctx.fillRect(x, y, barWidth, barHeight);
+    ctx.fillStyle = "#c2cede";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillText(item.label, x + barWidth / 2, margin.top + chartHeight + 10, slot - 4);
+  });
+}
+
+function drawScatterChart(canvas, points) {
+  if (!canvas || !points.length) return;
+  const rect = canvas.getBoundingClientRect();
+  const width = Math.max(300, rect.width || canvas.parentElement?.clientWidth || 600);
+  const height = 280;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+  ctx.clearRect(0, 0, width, height);
+
+  const margin = { top: 18, right: 18, bottom: 48, left: 58 };
+  const chartWidth = width - margin.left - margin.right;
+  const chartHeight = height - margin.top - margin.bottom;
+  const values = points.flatMap((point) => [point.target, point.predicted]);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = max - min || 1;
+
+  ctx.font = "11px Inter, sans-serif";
+  ctx.fillStyle = "#93a3ba";
+  ctx.strokeStyle = "rgba(120,160,210,.14)";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+
+  for (let tick = 0; tick <= 4; tick++) {
+    const y = margin.top + chartHeight - (tick / 4) * chartHeight;
+    ctx.beginPath();
+    ctx.moveTo(margin.left, y);
+    ctx.lineTo(width - margin.right, y);
+    ctx.stroke();
+    ctx.fillText((min + (tick / 4) * span).toFixed(2), margin.left - 8, y);
+  }
+
+  ctx.strokeStyle = "rgba(255,184,107,.55)";
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(margin.left, margin.top + chartHeight);
+  ctx.lineTo(width - margin.right, margin.top);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  points.forEach((point) => {
+    const x = margin.left + ((point.target - min) / span) * chartWidth;
+    const y = margin.top + chartHeight - ((point.predicted - min) / span) * chartHeight;
+    ctx.beginPath();
+    ctx.fillStyle = "rgba(56,224,196,.7)";
+    ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.fillStyle = "#93a3ba";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+  ctx.fillText("Actual formation energy", margin.left + chartWidth / 2, margin.top + chartHeight + 16);
+}
+
 async function loadMetrics() {
   const grid =
     document.querySelector("#step-view:not(.hidden) #metrics-grid") ||
@@ -53,6 +176,10 @@ const STEPS = {
     body: `
       <div id="dataset-grid" class="dataset-grid">
         <p class="muted">Loading datasets…</p>
+      </div>
+      <h2>Existing dataset volume</h2>
+      <div class="chart-panel">
+        <canvas id="dataset-volume-chart" aria-label="Existing row counts by dataset"></canvas>
       </div>
       <h2>Sources</h2>
       <div class="chips">
@@ -163,6 +290,21 @@ const STEPS = {
           <h3>Meta Ridge</h3>
           <p>Combines both out-of-fold outputs. Tuned with 100 Optuna trials. RMSE 0.4864 · MAE 0.3488 · R² 0.7149.</p>
         </article>
+      </div>
+      <h2>Model comparison</h2>
+      <div class="chart-grid">
+        <div class="chart-panel">
+          <h3>RMSE and MAE</h3>
+          <canvas id="model-error-chart" aria-label="Model RMSE and MAE comparison"></canvas>
+        </div>
+        <div class="chart-panel">
+          <h3>R² score</h3>
+          <canvas id="model-r2-chart" aria-label="Model R squared comparison"></canvas>
+        </div>
+      </div>
+      <h2>Prediction outcomes</h2>
+      <div class="chart-panel">
+        <canvas id="prediction-scatter-chart" aria-label="Actual versus predicted formation energy"></canvas>
       </div>
       <h2>Live metrics</h2>
       <div id="metrics-grid" class="metrics-grid">
@@ -281,6 +423,7 @@ async function togglePreview(btn) {
 }
 
 function renderStep(n) {
+  n = Number(n);
   const step = STEPS[n];
   if (!step) { location.hash = "#/"; return; }
   home.classList.add("hidden");
@@ -297,6 +440,45 @@ function renderStep(n) {
     </div>`;
   window.scrollTo({ top: 0 });
   loadMetrics();
+  loadDashboardCharts().then((chartData) => {
+    if (!chartData) return;
+    const renderCharts = () => {
+      if (n === 1) {
+        const canvas = document.getElementById("dataset-volume-chart");
+        if (canvas) {
+          drawBarChart(canvas, chartData.datasets.map((item) => ({
+            label: item.key,
+            value: item.rows,
+            color: item.key === "DS1" ? "#38e0c4" : "#8b7bff",
+          })));
+        }
+      }
+      if (n === 4) {
+        const errorCanvas = document.getElementById("model-error-chart");
+        const r2Canvas = document.getElementById("model-r2-chart");
+        const scatterCanvas = document.getElementById("prediction-scatter-chart");
+        if (errorCanvas) {
+          drawBarChart(errorCanvas, chartData.model_metrics.flatMap((item) => [
+            { label: `${item.name} RMSE`, value: item.rmse, color: "#38e0c4" },
+            { label: `${item.name} MAE`, value: item.mae, color: "#ffb86b" },
+          ]), { height: 280 });
+        }
+        if (r2Canvas) {
+          drawBarChart(r2Canvas, chartData.model_metrics.map((item) => ({
+            label: item.name,
+            value: item.r2,
+            color: "#8b7bff",
+          })), { height: 280 });
+        }
+        if (scatterCanvas) {
+          drawScatterChart(scatterCanvas, chartData.predictions);
+        }
+      }
+    };
+    requestAnimationFrame(() => requestAnimationFrame(renderCharts));
+    setTimeout(renderCharts, 100);
+    setTimeout(renderCharts, 500);
+  });
   if (step.mount) step.mount();
 }
 

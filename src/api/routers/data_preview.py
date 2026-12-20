@@ -162,6 +162,66 @@ async def preview(
     }
 
 
+@router.get("/charts")
+async def charts() -> Dict[str, Any]:
+    """Return chart-ready summaries from existing dataset and OOF files."""
+    datasets = []
+    for key, entry in CATALOG.items():
+        path = DATA_DIR / entry["file"]
+        datasets.append({
+            "key": key,
+            "label": entry["title"],
+            "rows": _row_count(path) if path.exists() else 0,
+        })
+
+    model_metrics = []
+    for name, filename in (
+        ("XGBoost", "xgboost_metrics.json"),
+        ("LightGBM", "lightgbm_metrics.json"),
+    ):
+        path = MODEL_DIR / filename
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf8"))
+            model_metrics.append({
+                "name": name,
+                "rmse": round(data.get("rmse", 0), 4),
+                "mae": round(data.get("mae", 0), 4),
+                "r2": round(data.get("r2", 0), 4),
+            })
+
+    meta_path = MODEL_DIR / "meta_optuna_summary.json"
+    if meta_path.exists():
+        data = json.loads(meta_path.read_text(encoding="utf8"))
+        model_metrics.append({
+            "name": "Meta Ridge",
+            "rmse": round(data.get("final_rmse", 0), 4),
+            "mae": round(data.get("final_mae", 0), 4),
+            "r2": round(data.get("final_r2", 0), 4),
+        })
+
+    predictions = []
+    oof_path = MODEL_DIR / "meta_oof.csv"
+    if oof_path.exists():
+        with oof_path.open("r", encoding="utf-8-sig", newline="") as fp:
+            reader = csv.DictReader(fp)
+            for index, row in enumerate(reader):
+                if index >= 250:
+                    break
+                try:
+                    predictions.append({
+                        "target": float(row["target"]),
+                        "predicted": float(row["pred"]),
+                    })
+                except (KeyError, TypeError, ValueError):
+                    continue
+
+    return {
+        "datasets": datasets,
+        "model_metrics": model_metrics,
+        "predictions": predictions,
+    }
+
+
 @router.get("/metrics")
 async def metrics() -> Dict[str, Any]:
     """Model evaluation metrics from the training runs."""

@@ -38,6 +38,19 @@ cp src/.env.example .env
 python src/main.py
 ```
 
+## Streamlit Dashboard
+
+Run the dashboard locally from the project root:
+
+```bash
+pip install -r requirements.txt
+streamlit run main.py
+```
+
+For Streamlit Community Cloud, select `main.py` as the app entry point.
+The dashboard reads the existing CSV datasets and saved model metrics from
+`data/` and `models/`; it does not start the FastAPI service or retrain models.
+
 ## Output Datasets
 
 | Dataset | Description | Rows |

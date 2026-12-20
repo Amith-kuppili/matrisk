@@ -8,6 +8,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+st.set_page_config(page_title="MatRisk AI", page_icon="M", layout="wide")
+
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
@@ -217,7 +219,6 @@ def show_evaluation() -> None:
     st.warning("These charts summarize saved model artifacts; they do not indicate that the current DS1 CSV has been used to retrain these models.")
 
 
-st.set_page_config(page_title="MatRisk AI", page_icon="M", layout="wide")
 st.sidebar.title("MatRisk AI")
 page = st.sidebar.radio("Navigate", ["Overview", "Data explorer", "Model evaluation"])
 if page == "Overview":
