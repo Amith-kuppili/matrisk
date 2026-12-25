@@ -47,9 +47,33 @@ pip install -r requirements.txt
 streamlit run main.py
 ```
 
-For Streamlit Community Cloud, select `main.py` as the app entry point.
-The dashboard reads the existing CSV datasets and saved model metrics from
-`data/` and `models/`; it does not start the FastAPI service or retrain models.
+The dashboard has five pages: Project UI, Overview, Data explorer, Model
+evaluation and Material prediction. It reads the existing CSV datasets, saved
+metrics and model files from `data/` and `models/`; it does not start the
+FastAPI service or retrain models.
+
+The **Project UI** page shows the site in `src/ui` (home page and the five
+workflow steps) inside the Streamlit app. The same `index.html`, `styles.css`
+and `app.js` files are used. The Streamlit page answers the UI's `/data/*`
+requests from the local CSV and JSON files, so no API server is needed.
+
+### Deploy on Streamlit Community Cloud
+
+1. Push this repository to GitHub.
+2. Open https://share.streamlit.io and click **Create app**.
+3. Select the repository, branch and `main.py` as the main file.
+4. In **Advanced settings**, set the requirements file to
+   `requirements-streamlit.txt` (a lean list without torch, dvc or database
+   drivers).
+5. Click **Deploy**.
+
+Notes:
+
+- `*.pkl` files are ignored by git. The Overview, Data explorer and Model
+  evaluation pages work without them. To enable the Material prediction page,
+  add `models/xgboost.pkl`, `models/lightgbm.pkl` and `models/meta_ridge.pkl`
+  with `git add -f models/*.pkl` before you push (about 2.5 MB in total).
+- The app needs no env vars or external services.
 
 ## Output Datasets
 

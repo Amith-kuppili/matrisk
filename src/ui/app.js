@@ -492,6 +492,7 @@ function route() {
     stepView.classList.add("hidden");
     stepView.innerHTML = "";
     home.classList.remove("hidden");
+    loadMetrics();
   }
 }
 
