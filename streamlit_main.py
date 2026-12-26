@@ -482,11 +482,17 @@ def ui_html() -> str:
     script = (UI_DIR / "app.js").read_text(encoding="utf-8")
 
     index = re.sub(r"\s*<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>", "", index)
-    index = index.replace('<link rel="stylesheet" href="styles.css" />', "<style>\n" + styles + "\n</style>")
+    images = {}
     for name in ("materials", "commodities", "infrastructure", "industry"):
         data_uri = _image_data_uri(UI_DIR / "assets" / f"{name}.jpg")
         if data_uri:
+            images[name] = data_uri
             index = index.replace(f'src="assets/{name}.jpg"', f'src="{data_uri}"')
+    for name, data_uri in images.items():
+        styles = styles.replace(f'url("assets/{name}.jpg")', f'url("{data_uri}")')
+    # The page runs inside a fixed-height frame, so the hero must not use frame viewport units.
+    styles += "\n.hero { min-height: min(88vh, 620px); }\n"
+    index = index.replace('<link rel="stylesheet" href="styles.css" />', "<style>\n" + styles + "\n</style>")
 
     payload = json.dumps(ui_payload()).replace("</", "<\\/")
     shim = "<script>" + _FETCH_SHIM.replace("__PAYLOAD__", payload) + "</script>"
