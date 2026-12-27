@@ -299,7 +299,7 @@ body {
   overflow: hidden;
 }
 .chart-panel h3 { margin: 0 0 8px; font-size: 0.92rem; }
-.chart-panel canvas { display: block; max-width: 100%; }
+.chart-panel canvas { display: block; width: 100%; max-width: 100%; }
 
 /* ---------- gallery ---------- */
 .gallery-grid {

@@ -498,6 +498,24 @@ def ui_html() -> str:
     shim = "<script>" + _FETCH_SHIM.replace("__PAYLOAD__", payload) + "</script>"
     script = script.replace("</script", "<\\/script")
     index = index.replace('<script src="app.js"></script>', shim + "\n<script>\n" + script + "\n</script>")
+    frame_resize = """
+<script>
+(() => {
+  const frame = window.frameElement;
+  if (!frame) return;
+  const resizeFrame = () => {
+    frame.style.height = `${document.body.scrollHeight}px`;
+  };
+  const observer = new ResizeObserver(resizeFrame);
+  observer.observe(document.documentElement);
+  observer.observe(document.body);
+  window.addEventListener("load", resizeFrame);
+  window.addEventListener("hashchange", resizeFrame);
+  requestAnimationFrame(resizeFrame);
+})();
+</script>
+"""
+    index = index.replace("</body>", frame_resize + "\n</body>")
     return index
 
 
@@ -506,6 +524,22 @@ def show_project_ui() -> None:
     if not page:
         st.warning("The UI folder src/ui was not found.")
         return
+    st.markdown(
+        """
+        <style>
+        [data-testid="stMainBlockContainer"],
+        section.main > div.block-container {
+            width: 100%;
+            max-width: none;
+            padding: 0 !important;
+        }
+        [data-testid="stIFrame"] {
+            width: 100%;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     st_html(page, height=1500, scrolling=True)
 
 

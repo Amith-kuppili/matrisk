@@ -23,6 +23,8 @@ const escapeHtml = (s) =>
 /* ---------------------------------------------------------------- metrics */
 
 let dashboardCharts = null;
+let redrawDashboardCharts = null;
+let chartResizeFrame = null;
 
 async function loadDashboardCharts() {
   if (dashboardCharts) return dashboardCharts;
@@ -38,16 +40,17 @@ async function loadDashboardCharts() {
 
 function drawBarChart(canvas, items, options = {}) {
   if (!canvas || !items.length) return;
-  const rect = canvas.getBoundingRect?.() || canvas.getBoundingClientRect();
-  const width = Math.max(300, rect.width || canvas.parentElement?.clientWidth || 600);
+  canvas.style.width = "100%";
+  const width = Math.floor(canvas.getBoundingClientRect().width || canvas.parentElement?.clientWidth || 600);
+  if (width <= 0) return;
   const height = options.height || 260;
   const scale = window.devicePixelRatio || 1;
   canvas.width = width * scale;
   canvas.height = height * scale;
-  canvas.style.width = `${width}px`;
+  canvas.style.width = "100%";
   canvas.style.height = `${height}px`;
   const ctx = canvas.getContext("2d");
-  ctx.scale(scale, scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.clearRect(0, 0, width, height);
 
   const margin = { top: 18, right: 18, bottom: 52, left: 58 };
@@ -87,16 +90,17 @@ function drawBarChart(canvas, items, options = {}) {
 
 function drawScatterChart(canvas, points) {
   if (!canvas || !points.length) return;
-  const rect = canvas.getBoundingClientRect();
-  const width = Math.max(300, rect.width || canvas.parentElement?.clientWidth || 600);
+  canvas.style.width = "100%";
+  const width = Math.floor(canvas.getBoundingClientRect().width || canvas.parentElement?.clientWidth || 600);
+  if (width <= 0) return;
   const height = 280;
   const scale = window.devicePixelRatio || 1;
   canvas.width = width * scale;
   canvas.height = height * scale;
-  canvas.style.width = `${width}px`;
+  canvas.style.width = "100%";
   canvas.style.height = `${height}px`;
   const ctx = canvas.getContext("2d");
-  ctx.scale(scale, scale);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.clearRect(0, 0, width, height);
 
   const margin = { top: 18, right: 18, bottom: 48, left: 58 };
@@ -426,6 +430,7 @@ function renderStep(n) {
   n = Number(n);
   const step = STEPS[n];
   if (!step) { location.hash = "#/"; return; }
+  redrawDashboardCharts = null;
   home.classList.add("hidden");
   stepView.classList.remove("hidden");
   stepView.innerHTML = `
@@ -443,6 +448,7 @@ function renderStep(n) {
   loadDashboardCharts().then((chartData) => {
     if (!chartData) return;
     const renderCharts = () => {
+      if (location.hash !== `#/step/${n}`) return;
       if (n === 1) {
         const canvas = document.getElementById("dataset-volume-chart");
         if (canvas) {
@@ -475,6 +481,7 @@ function renderStep(n) {
         }
       }
     };
+    redrawDashboardCharts = renderCharts;
     requestAnimationFrame(() => requestAnimationFrame(renderCharts));
     setTimeout(renderCharts, 100);
     setTimeout(renderCharts, 500);
@@ -495,6 +502,21 @@ function route() {
     loadMetrics();
   }
 }
+
+window.addEventListener("resize", () => {
+  if (!redrawDashboardCharts || chartResizeFrame !== null) return;
+  chartResizeFrame = requestAnimationFrame(() => {
+    chartResizeFrame = null;
+    redrawDashboardCharts();
+  });
+});
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.('a[href^="#"]');
+  if (!link) return;
+  event.preventDefault();
+  location.hash = link.getAttribute("href");
+});
 
 window.addEventListener("hashchange", route);
 route();
