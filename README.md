@@ -27,8 +27,8 @@
 ## Quick Start
 
 ```bash
-# 1. Clone & install
-pip install -r requirements.txt
+# 1. Clone & install the full ETL and modeling dependencies
+pip install -r requirements-full.txt
 
 # 2. Configure
 cp src/.env.example .env
@@ -48,8 +48,9 @@ streamlit run main.py
 ```
 
 For Streamlit Community Cloud, select `main.py` as the app entry point.
-The dashboard reads the existing CSV datasets and saved model metrics from
-`data/` and `models/`; it does not start the FastAPI service or retrain models.
+Community Cloud automatically installs the root `requirements.txt`, which
+includes the lean dashboard dependencies. The full ETL and modeling
+dependencies are kept in `requirements-full.txt`.
 
 ## Output Datasets
 
